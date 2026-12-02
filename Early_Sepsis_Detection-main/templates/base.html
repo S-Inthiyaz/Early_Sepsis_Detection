@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sepsis Early Prediction System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-dot"></div>
+                <span class="brand-text">Sepsis System</span>
+            </div>
+            <nav>
+                <a href="/" id="nav-home">
+                    <span>Dashboard</span>
+                </a>
+                <a href="/data" id="nav-data">
+                    <span>Dataset</span>
+                </a>
+                <a href="/model" id="nav-model">
+                    <span>Model Training</span>
+                </a>
+                <a href="/visualizations" id="nav-viz">
+                    <span>Visualizations</span>
+                </a>
+                <a href="/prediction" id="nav-predict">
+                    <span>System Prediction</span>
+                </a>
+            </nav>
+            <div style="flex: 1;"></div>
+            <div style="font-size: 0.75rem; color: #64748b; text-align: center;">
+                v2.0 Beta
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h2 class="text-gradient">Clinical Command Center</h2>
+                    <p style="color: var(--text-muted); font-size: 0.875rem;">Real-time Sepsis Alerting & Prediction</p>
+                </div>
+            
+            </header>
+
+            <div class="container">
+                {% block content %}
+                {% endblock %}
+            </div>
+
+            <footer style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.875rem; text-align: center;">
+                <p>&copy; 2026 Sepsis Prediction System. All clinical decisions must be verified by medical professionals.</p>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        const currentPath = window.location.pathname;
+        const navLinks = {
+            '/': 'nav-home',
+            '/data': 'nav-data',
+            '/model': 'nav-model',
+            '/visualizations': 'nav-viz',
+            '/prediction': 'nav-predict'
+        };
+        const activeId = navLinks[currentPath];
+        if (activeId) {
+            document.getElementById(activeId).classList.add('active');
+        }
+    </script>
+</body>
+</html>

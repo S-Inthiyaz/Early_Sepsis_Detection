@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 1.5rem;">
+            Predict Sepsis <br><span class="text-gradient">Before It Occurs</span>
+        </h1>
+        <p style="font-size: 1.25rem; color: var(--text-muted); margin-bottom: 2rem; max-width: 500px;">
+            Advanced LSTM deep learning model analyzing ICU patient data for early detection of septic shock.
+        </p>
+        <div style="display: flex; gap: 1rem;">
+            <a href="/prediction" class="btn btn-primary">Start Prediction</a>
+            <a href="/model" class="btn" style="border: 1px solid var(--border);">Learn more</a>
+        </div>
+    </div>
+    <div class="hero-image">
+        <img src="{{ url_for('static', filename='img/hero.png') }}" alt="Sepsis Prediction System">
+    </div>
+</section>
+
+<div style="display: grid; grid-template-columns: 1fr; gap: 2rem; margin-bottom: 4rem;">
+    <div class="card" style="margin-bottom: 0;">
+        <h3 style="margin-bottom: 1rem; color: var(--primary);">6H Warning</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Immediate early warning system for high-risk patients in the next clinical window.</p>
+    </div>
+</div>
+
+<div class="card">
+    <h3 style="margin-bottom: 2rem;">System Workflow</h3>
+    <div style="display: flex; justify-content: space-between; position: relative;">
+        <!-- Simple horizontal stepper -->
+        <div style="text-align: center; flex: 1;">
+            <div style="width: 40px; height: 40px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-weight: bold;">1</div>
+            <p style="font-weight: 600;">Data Ingestion</p>
+            <p style="font-size: 0.8rem; color: var(--text-muted);">ICU Clinical Records</p>
+        </div>
+        <div style="text-align: center; flex: 1;">
+            <div style="width: 40px; height: 40px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-weight: bold;">2</div>
+            <p style="font-weight: 600;">Preprocessing</p>
+            <p style="font-size: 0.8rem; color: var(--text-muted);">Feature Engineering</p>
+        </div>
+        <div style="text-align: center; flex: 1;">
+            <div style="width: 40px; height: 40px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-weight: bold;">3</div>
+            <p style="font-weight: 600;">LSTM Analysis</p>
+            <p style="font-size: 0.8rem; color: var(--text-muted);">Neural Network Processing</p>
+        </div>
+        <div style="text-align: center; flex: 1;">
+            <div style="width: 40px; height: 40px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-weight: bold;">4</div>
+            <p style="font-weight: 600;">Prediction</p>
+            <p style="font-size: 0.8rem; color: var(--text-muted);">Risk Probability Score</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

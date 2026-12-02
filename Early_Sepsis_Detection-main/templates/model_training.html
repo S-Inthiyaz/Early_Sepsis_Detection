@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 1200px;">
+    <h2 style="margin-bottom: 0.5rem;">Model Training & Architecture</h2>
+    <p style="color: var(--text-muted); margin-bottom: 2.5rem;">
+        Initialize and train the Long Short-Term Memory (LSTM) neural network. This process optimizes weights for the 6H prediction window.
+    </p>
+
+
+    <div class="card" style="background: var(--secondary); color: white;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
+            <div style="flex: 1; min-width: 250px;">
+                <h3 style="color: white; margin-bottom: 0.5rem;">LSTM Architecture</h3>
+                <p style="color: #94a3b8; font-size: 0.9rem;">
+                    {% if training_status %}
+                        {{ training_status }}
+                    {% else %}
+                        System ready for training cycle.
+                    {% endif %}
+                </p>
+            </div>
+
+            {% if metrics %}
+            <div style="text-align: center; padding: 0 2rem; border-left: 1px solid rgba(255,255,255,0.1); border-right: 1px solid rgba(255,255,255,0.1);">
+                <span style="display: block; font-size: 1.75rem; font-weight: 700; color: var(--accent); line-height: 1;">
+                    {{ (metrics['6h'].accuracy * 100) | round(2) }}%
+                </span>
+                <span style="font-size: 0.7rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.25rem; display: block;">Model Accuracy</span>
+            </div>
+            {% endif %}
+
+            <form method="POST" action="/train_model" style="margin: 0;">
+                <button type="submit" class="btn btn-primary">
+                    <svg style="width: 20px; height: 20px; margin-right: 0.5rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                    Start Training Cycle
+                </button>
+            </form>
+        </div>
+    </div>
+
+    {% if metrics %}
+    <div style="margin-top: 3rem;">
+        <h3 style="margin-bottom: 1.5rem;">Model Performance Metrics</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Prediction Window</th>
+                        <th>Accuracy</th>
+                        <th>Precision</th>
+                        <th>Recall</th>
+                        <th>F1 Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>6 Hours</strong></td>
+                        <td><span class="badge badge-low" style="background: rgba(16, 185, 129, 0.1); color: var(--accent);">{{ (metrics['6h'].accuracy * 100) | round(2) }}%</span></td>
+                        <td>{{ metrics['6h'].precision }}</td>
+                        <td>{{ metrics['6h'].recall }}</td>
+                        <td>{{ metrics['6h'].f1 }}</td>
+                    </tr>
+
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if plots %}
+    <div style="margin-top: 4rem;">
+        <h3 style="margin-bottom: 1.5rem;">Diagnostic Visualizations</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+            <div class="card">
+                <h4 style="margin-bottom: 1rem; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">Learning Curves</h4>
+                <div style="background: #f1f5f9; border-radius: 0.5rem; padding: 1rem; text-align: center;">
+                    <img src="{{ url_for('static', filename='plots/accuracy_plot.png') }}" style="max-width: 100%; border-radius: 0.25rem; box-shadow: var(--shadow-sm);">
+                    <p style="margin-top: 1rem; font-size: 0.8rem; font-weight: 600;">Accuracy over Epochs</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h4 style="margin-bottom: 1rem; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">Optimization Progress</h4>
+                <div style="background: #f1f5f9; border-radius: 0.5rem; padding: 1rem; text-align: center;">
+                    <img src="{{ url_for('static', filename='plots/loss_plot.png') }}" style="max-width: 100%; border-radius: 0.25rem; box-shadow: var(--shadow-sm);">
+                    <p style="margin-top: 1rem; font-size: 0.8rem; font-weight: 600;">Loss Convergence</p>
+                </div>
+            </div>
+
+            <div class="card" style="grid-column: span 2;">
+                <h4 style="margin-bottom: 1rem; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">Classification Performance</h4>
+                <div style="background: #f1f5f9; border-radius: 0.5rem; padding: 1rem; text-align: center;">
+                    <img src="{{ url_for('static', filename='plots/roc_curve.png') }}" style="max-width: 600px; width: 100%; border-radius: 0.25rem; box-shadow: var(--shadow-sm);">
+                    <p style="margin-top: 1rem; font-size: 0.8rem; font-weight: 600;">Receiver Operating Characteristic (ROC) Curve</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

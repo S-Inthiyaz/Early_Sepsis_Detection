@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div style="max-width: 900px;">
+    <h2 style="margin-bottom: 0.5rem;">Sepsis Risk Prediction</h2>
+    <p style="color: var(--text-muted); margin-bottom: 2.5rem;">
+        Enter patient clinical parameters below. Our LSTM model will analyze the features to estimate sepsis probability.
+    </p>
+
+<form method="POST" action="/predict">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+
+        <div>
+            <div class="card">
+                <h3 style="margin-bottom: 1.5rem; font-size: 1.1rem; border-left: 4px solid var(--primary); padding-left: 1rem;">
+                    Patient Vitals
+                </h3>
+
+                <div class="form-group">
+                    <label>Age (years)</label>
+                    <input type="number" name="age"  required>
+                </div>
+
+                <div class="form-group">
+                    <label>Heart Rate (mean bpm)</label>
+                    <input type="number" name="hr_mean"  required>
+                </div>
+
+                <div class="form-group">
+                    <label>Systolic BP (mean mmHg)</label>
+                    <input type="number" name="sbp_mean"  required>
+                </div>
+
+                <div class="form-group">
+                    <label>Temperature (°C)</label>
+                    <input type="number" step="0.1" name="temp_celsius_mean"  required>
+                </div>
+
+                <div class="form-group">
+                    <label>Oxygen Saturation (%)</label>
+                    <input type="number" name="spo2_mean"  required>
+                </div>
+
+                <div class="form-group">
+                    <label>Respiratory Rate</label>
+                    <input type="number" name="respiratory_rate_mean" required>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <div calass="card">
+                <h3 style="margin-bottom: 1.5rem; font-size: 1.1rem; border-left: 4px solid var(--primary); padding-left: 1rem;">
+                    Clinical Indicators
+                </h3>
+
+                <div class="form-group">
+                    <label>Weight (BMI)</label>
+                    <input type="number" step="0.1" name="bmi" required>
+                </div>
+
+                <div class="form-group">
+                    <label>WBC Count</label>
+                    <input type="number" name="wbc"  required>
+                </div>
+
+                <div class="form-group">
+                    <label>Lactate (mmol/L)</label>
+                    <input type="number" step="0.1" name="lactate_mmol" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Creatinine</label>
+                    <input type="number" step="0.1" name="creatinine" required>
+                </div>
+
+                <div class="form-group">
+                    <label>SOFA Score</label>
+                    <input type="number" name="sofa_score"  required>
+                </div>
+
+                <div class="form-group">
+                    <label>qSOFA Score</label>
+                    <input type="number" name="qsofa"  required>
+                </div>
+            </div>
+
+            <div style="text-align: right;">
+                <button type="submit" class="btn btn-primary" style="width: 100%; border-radius: 1rem; padding: 1.25rem;">
+                    Execute System Analysis
+                </button>
+
+                <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 1rem; text-align: center;">
+                    Powered by LSTM Neural Network Architecture
+                </p>
+            </div>
+        </div>
+    </div>
+</form>
+
+{% if result %}
+
+<div class="card" style="margin-top: 3rem; background: var(--secondary); color: white; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
+
+    
+    <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center;">
+
+        <div>
+            <h3 style="color: white; margin: 0;">Analysis Results</h3>
+
+            <p style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.5rem; margin-bottom: 0;">
+                <span style="color: var(--danger); font-weight: 600;">Critical:</span> >70% |
+                <span style="color: var(--warning); font-weight: 600;">Moderate:</span> 30-70% |
+                <span style="color: var(--accent); font-weight: 600;">Low:</span> <30%
+            </p>
+        </div>
+
+        
+        <div style="display:flex; gap:10px; align-items:center;">
+
+            <span class="badge"
+            style="padding: 0.5rem 1rem; font-size: 0.9rem; border-radius: 2rem;
+            background: {{ 'var(--danger)' if result.risk6|float > 70 else ('var(--warning)' if result.risk6|float > 30 else 'var(--accent)') }};
+            color:white;font-weight:bold;">
+
+            {{ 'CRITICAL RISK' if result.risk6|float > 70 else ('MODERATE RISK' if result.risk6|float > 30 else 'LOW RISK') }}
+
+            </span>
+
+            <span class="badge"
+            style="padding: 0.5rem 1rem; font-size: 0.9rem; border-radius: 2rem;
+            background: {{ 'var(--danger)' if result.risk6|float >= 50 else 'var(--accent)' }};
+            color:white; font-weight:bold;">
+
+            {{ 'SEPSIS DETECTED' if result.risk6|float >= 50 else 'NO SEPSIS' }}
+
+            </span>
+
+        </div>
+    </div>
+
+
+    <div style="padding: 2rem;">
+
+        <div class="risk-grid" style="grid-template-columns: 1fr;">
+
+            <div class="risk-item"
+            style="background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);">
+
+                <div class="risk-label" style="color:#94a3b8;">
+                    Next 6 Hours
+                </div>
+
+                <div class="risk-value"
+                style="font-size:2rem;
+                color: {{ 'var(--danger)' if result.risk6|float >= 50 else 'var(--accent)' }};">
+                    {{ result.risk6 }}%
+                </div>
+
+                <div style="margin-top:8px; font-size:0.9rem; font-weight:600;
+                color: {{ 'var(--danger)' if result.risk6|float >= 50 else 'var(--accent)' }};">
+
+                {{ 'Sepsis Condition Detected' if result.risk6|float >= 50 else 'No Sepsis Condition' }}
+
+                </div>
+
+                <span class="badge {{ 'badge-high' if result.risk6|float > 70 else ('badge-mid' if result.risk6|float > 30 else 'badge-low') }}">
+
+                {{ 'Critical' if result.risk6|float > 70 else ('Moderate' if result.risk6|float > 30 else 'Low Risk') }}
+
+                </span>
+
+            </div>
+        </div>
+
+        <div style="margin-top: 2rem; padding: 1rem; border-radius: 0.5rem;
+        background: rgba(14,165,233,0.1); border-left:4px solid var(--primary);">
+
+            <p style="font-size:0.875rem; color:#bae6fd;">
+
+            <strong>System Observation:</strong>
+
+            Patient shows {{ 'significant' if result.risk6|float > 50 else 'stable' }} indicators.
+
+            {{ 'Immediate clinical review recommended.' if result.risk6|float > 50 else 'Continue routine monitoring according to protocol.' }}
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+
+</div>
+{% endblock %}

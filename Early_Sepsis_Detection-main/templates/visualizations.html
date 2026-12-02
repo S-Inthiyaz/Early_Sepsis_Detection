@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 1200px;">
+    <h2 style="margin-bottom: 0.5rem;">Diagnostic Dashboards</h2>
+    <p style="color: var(--text-muted); margin-bottom: 2.5rem;">
+        Deep-dive into model training analytics and classification performance metrics.
+    </p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 2.5rem;">
+        <!-- Accuracy Plot Card -->
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h3 style="font-size: 1.1rem;">Training Accuracy</h3>
+                <span class="badge badge-low">Live Plot</span>
+            </div>
+            <div style="background: #f8fafc; border-radius: 0.75rem; padding: 1rem; border: 1px solid var(--border);">
+                <img src="/static/plots/accuracy_plot.png" style="width: 100%; border-radius: 0.5rem;">
+            </div>
+            <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted);">
+                Visualization of the training and validation accuracy across epochs, showing model convergence.
+            </p>
+        </div>
+
+        <!-- Loss Plot Card -->
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h3 style="font-size: 1.1rem;">Training Loss</h3>
+                <span class="badge badge-mid">Optimization</span>
+            </div>
+            <div style="background: #f8fafc; border-radius: 0.75rem; padding: 1rem; border: 1px solid var(--border);">
+                <img src="/static/plots/loss_plot.png" style="width: 100%; border-radius: 0.5rem;">
+            </div>
+            <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted);">
+                Binary cross-entropy loss reduction over the training duration, indicating error minimization.
+            </p>
+        </div>
+
+        <!-- ROC Curve Card -->
+        <div class="card" style="grid-column: 1 / -1;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h3 style="font-size: 1.1rem;">ROC Curve Analysis</h3>
+                <span class="badge badge-high" style="background: rgba(14, 165, 233, 0.1); color: var(--primary);">Performance Benchmark</span>
+            </div>
+            <div style="display: flex; gap: 2rem; align-items: flex-start;">
+                <div style="flex: 2; background: #f8fafc; border-radius: 0.75rem; padding: 1rem; border: 1px solid var(--border);">
+                    <img src="/static/plots/roc_curve.png" style="width: 100%; border-radius: 0.5rem;">
+                </div>
+                <div style="flex: 1;">
+                    <h4 style="margin-bottom: 1rem; font-size: 0.9rem;">Understanding the ROC</h4>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.8;">
+                        The Receiver Operating Characteristic (ROC) curve illustrates the trade-off between sensitivity and specificity. 
+                        A curve that hugs the top-left corner indicates a high Area Under the Curve (AUC), signifying superior predictive power 
+                        in clinical settings.
+                    </p>
+                    <div style="margin-top: 1.5rem; padding: 1rem; background: var(--background); border-radius: 0.5rem; border-left: 3px solid var(--accent);">
+                        <p style="font-size: 0.8rem; font-weight: 600;">Clinical Impact:</p>
+                        <p style="font-size: 0.8rem; color: var(--text-muted);">High AUC reduces false alarms while maintaining life-saving sensitivity.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

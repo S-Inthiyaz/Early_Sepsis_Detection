@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 1200px;">
+    <h2 style="margin-bottom: 0.5rem;">Dataset Exploration</h2>
+    <p style="color: var(--text-muted); margin-bottom: 2rem;">
+        Complete ICU sepsis surveillance dataset utilized for cross-validation and LSTM model optimization.
+    </p>
+
+    <div class="card">
+        <h3 style="margin-bottom: 1.5rem; font-size: 1.1rem; border-left: 4px solid var(--primary); padding-left: 1rem;">Primary Feature Set</h3>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+            The dataset encapsulates critical care parameters across four main domains:
+        </p>
+        
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem;">
+            <div style="padding: 1rem; background: var(--background); border-radius: 0.5rem; border-top: 3px solid var(--primary);">
+                <div style="font-weight: 600; font-size: 0.8rem; margin-bottom: 0.5rem;">VITALS</div>
+                <div style="font-size: 0.75rem; color: var(--text-muted);">HR, BP, SpO2, Temp, RR</div>
+            </div>
+            <div style="padding: 1rem; background: var(--background); border-radius: 0.5rem; border-top: 3px solid var(--accent);">
+                <div style="font-weight: 600; font-size: 0.8rem; margin-bottom: 0.5rem;">LABS</div>
+                <div style="font-size: 0.75rem; color: var(--text-muted);">WBC, Lactate, Creatinine</div>
+            </div>
+            <div style="padding: 1rem; background: var(--background); border-radius: 0.5rem; border-top: 3px solid var(--warning);">
+                <div style="font-weight: 600; font-size: 0.8rem; margin-bottom: 0.5rem;">SCORES</div>
+                <div style="font-size: 0.75rem; color: var(--text-muted);">SOFA, qSOFA, SIRS</div>
+            </div>
+            <div style="padding: 1rem; background: var(--background); border-radius: 0.5rem; border-top: 3px solid var(--secondary);">
+                <div style="font-weight: 600; font-size: 0.8rem; margin-bottom: 0.5rem;">DEMOGRAPHICS</div>
+                <div style="font-size: 0.75rem; color: var(--text-muted);">Age, Gender, Comorbidities</div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            {{ table | safe }}
+        </div>
+        
+        <div style="margin-top: 1.5rem; text-align: right;">
+            <p style="font-size: 0.75rem; color: var(--text-muted);">Showing first 50 clinical records from the retrospective cohort</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
